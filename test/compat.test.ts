@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { createRoot } from 'solid-js'
+import { createRoot, flush } from 'solid-js'
 import {
   mergeProps,
   createEffectWrite,
@@ -52,6 +52,7 @@ describe('compat.createEffectWrite', () => {
     expect(calls).toEqual([1])
 
     setSig(2)
+    flush()
     expect(calls).toEqual([1, 2])
   })
 
@@ -67,6 +68,7 @@ describe('compat.createEffectWrite', () => {
     )
 
     setSig(1) // same value
+    flush()
     expect(calls).toEqual([1])
   })
 
@@ -82,6 +84,7 @@ describe('compat.createEffectWrite', () => {
     )
 
     setSig({ count: 5 })
+    flush()
     expect(calls).toEqual([0, 5])
   })
 })
@@ -94,6 +97,7 @@ describe('compat.createMemo', () => {
     expect(doubled()).toBe(4)
 
     setSig(5)
+    flush()
     expect(doubled()).toBe(10)
   })
 
@@ -105,9 +109,11 @@ describe('compat.createMemo', () => {
     expect(sum()).toBe(3)
 
     setA(10)
+    flush()
     expect(sum()).toBe(12)
 
     setB(20)
+    flush()
     expect(sum()).toBe(30)
   })
 })
