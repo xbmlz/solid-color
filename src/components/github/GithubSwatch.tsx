@@ -1,6 +1,7 @@
-import { createSignal, JSX, mergeProps } from 'solid-js'
+import { createSignal } from 'solid-js'
 import { HexColor } from '../../types'
 import { Swatch } from '../_common'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 interface Props {
   hover?: boolean
@@ -10,7 +11,7 @@ interface Props {
 
 export function GithubSwatch(_props: Props) {
   const props = mergeProps({}, _props)
-  const hoverSwatch: JSX.CSSProperties = {
+  const hoverSwatch: CSSProperties = {
     position: 'relative',
     'z-index': 2,
     outline: '2px solid #fff',
@@ -27,7 +28,7 @@ export function GithubSwatch(_props: Props) {
         'font-size': '0',
         ...(hover() ? hoverSwatch : {}),
       },
-    } as Record<string, JSX.CSSProperties>
+    } as Record<string, CSSProperties>
   }
 
   return (

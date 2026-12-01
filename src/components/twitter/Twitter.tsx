@@ -1,13 +1,14 @@
 import { merge } from 'lodash-es'
-import { For, JSX, mergeProps } from 'solid-js'
+import { For } from 'solid-js'
 import * as color from '../../helpers/color'
 import { EditableInput, Swatch, useColorPicker, withColorPicker } from '../_common'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 export type TwitterPickerProps = {
   width?: string | number
   triangle?: 'hide' | 'top-left' | 'top-right'
   colors?: string[]
-  styles?: Record<string, JSX.CSSProperties>
+  styles?: Record<string, CSSProperties>
   className?: string
 }
 
@@ -38,7 +39,7 @@ export const Twitter = (_props: TwitterPickerProps) => {
   const styles = () => {
     const width = typeof props.width === 'number' ? `${props.width}px` : props.width
     const { triangle } = props
-    return merge<Record<string, JSX.CSSProperties>, Record<string, JSX.CSSProperties>>(
+    return merge<Record<string, CSSProperties>, Record<string, CSSProperties>>(
       {
         card: {
           width,

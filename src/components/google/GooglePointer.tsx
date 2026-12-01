@@ -1,5 +1,5 @@
-import { mergeProps } from 'solid-js'
 import { HslColor } from '../../types'
+import { mergeProps } from '../../compat'
 
 interface Props {
   hsl?: HslColor

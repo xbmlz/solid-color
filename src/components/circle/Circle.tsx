@@ -1,8 +1,9 @@
 import { merge } from 'lodash-es'
-import { For, JSX, mergeProps } from 'solid-js'
+import { For } from 'solid-js'
 import { HexColor } from '../../types'
 import { useColorPicker, withColorPicker } from '../_common'
 import CircleSwatch from './CircleSwatch'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 export type CirclePickerProps = {
   width?: string | number
@@ -10,7 +11,7 @@ export type CirclePickerProps = {
   circleSpacing?: number
   className?: string
   colors?: string[]
-  styles?: Record<string, JSX.CSSProperties>
+  styles?: Record<string, CSSProperties>
 }
 
 export function Circle(_props: CirclePickerProps) {
@@ -48,7 +49,7 @@ export function Circle(_props: CirclePickerProps) {
 
   const styles = () => {
     const { width, circleSpacing, styles } = props
-    return merge<Record<string, JSX.CSSProperties>, Record<string, JSX.CSSProperties>>(
+    return merge<Record<string, CSSProperties>, Record<string, CSSProperties>>(
       {
         card: {
           width: `${width}px`,

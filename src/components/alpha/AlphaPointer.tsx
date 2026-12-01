@@ -1,12 +1,12 @@
-import { JSX, mergeProps } from 'solid-js'
 
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 interface Props {
   direction?: string
 }
 
 export default function AlphaPointer(_props: Props) {
   const props = mergeProps({}, _props)
-  const styles: Record<string, JSX.CSSProperties> = {
+  const styles: Record<string, CSSProperties> = {
     picker: {
       width: '18px',
       height: '18px',

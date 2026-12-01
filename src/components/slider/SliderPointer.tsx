@@ -1,7 +1,7 @@
-import { JSX } from 'solid-js'
 
+import { CSSProperties, VNode } from '../../compat'
 export default function SliderPointer() {
-  const styles: Record<string, JSX.CSSProperties> = {
+  const styles: Record<string, CSSProperties> = {
     picker: {
       width: '14px',
       height: '14px',

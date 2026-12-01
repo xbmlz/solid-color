@@ -1,14 +1,14 @@
 import { merge } from 'lodash-es'
-import { JSX, mergeProps } from 'solid-js'
 import { Alpha, Checkboard, Hue, Saturation, useColorPicker, withColorPicker } from '../_common'
 import ChromeFields from './ChromeFields'
 import ChromePointer from './ChromePointer'
 import ChromePointerCircle from './ChromePointerCircle'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 export interface ChromePickerProps {
   width?: string | number
   disableAlpha?: boolean
-  styles?: Record<string, JSX.CSSProperties>
+  styles?: Record<string, CSSProperties>
   renderers?: any
   className?: string
   defaultView?: 'hex' | 'rgb' | 'hsl'
@@ -28,7 +28,7 @@ export const Chrome = (_props: ChromePickerProps) => {
 
   const styles = () => {
     const width = typeof props.width === 'number' ? `${props.width}px` : props.width
-    return merge<Record<string, JSX.CSSProperties>, Record<string, JSX.CSSProperties>>(
+    return merge<Record<string, CSSProperties>, Record<string, CSSProperties>>(
       {
         picker: {
           width,

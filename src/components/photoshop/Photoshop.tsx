@@ -1,15 +1,16 @@
 import { merge } from 'lodash-es'
-import { createSignal, JSX, mergeProps } from 'solid-js'
+import { createSignal } from 'solid-js'
 import { Hue, Saturation, useColorPicker, withColorPicker } from '../_common'
 import PhotoshopButton from './PhotoshopButton'
 import PhotoshopFields from './PhotoshopFields'
 import PhotoshopPointer from './PhotoshopPointer'
 import PhotoshopPointerCircle from './PhotoshopPointerCircle'
 import PhotoshopPreviews from './PhotoshopPreviews'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 export type PhotoshopPickerProps = {
   header?: string
-  styles?: Record<string, JSX.CSSProperties>
+  styles?: Record<string, CSSProperties>
   className?: string
   onAccept?: () => void
   onCancel?: () => void
@@ -28,7 +29,7 @@ function Photoshop(_props: PhotoshopPickerProps) {
 
   const [currentColor, setCurrentColor] = createSignal(colors().hex)
 
-  const styles = merge<Record<string, JSX.CSSProperties>, Record<string, JSX.CSSProperties>>(
+  const styles = merge<Record<string, CSSProperties>, Record<string, CSSProperties>>(
     {
       picker: {
         background: '#DCDCDC',

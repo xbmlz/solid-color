@@ -1,17 +1,18 @@
-import { createSignal, JSX, mergeProps } from 'solid-js'
+import { createSignal } from 'solid-js'
 import { Checkboard } from './Checkboard'
 import { useColorPicker } from './ColorPicker'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 const ENTER = 13
 
 export type SwatchProps = {
   color: string
-  styles?: JSX.CSSProperties
+  styles?: CSSProperties
   onClick: any
   title?: string
-  children?: JSX.Element
+  children?: VNode
   focused?: boolean
-  focusStyle?: JSX.CSSProperties
+  focusStyle?: CSSProperties
 }
 
 export function Swatch(_props: SwatchProps) {
@@ -46,7 +47,7 @@ export function Swatch(_props: SwatchProps) {
         ...props.styles,
         ...(focused() ? props.focusStyle : {}),
       },
-    } as Record<string, JSX.CSSProperties>
+    } as Record<string, CSSProperties>
   }
 
   return (

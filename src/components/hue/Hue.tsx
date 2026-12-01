@@ -2,8 +2,8 @@ import { useColorPicker, withColorPicker } from '../_common/ColorPicker'
 import { ChangeColor } from '../../types'
 import { Hue } from '../_common'
 import HuePointer from './HuePointer'
-import { JSX, mergeProps } from 'solid-js'
 import { merge } from 'lodash-es'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 export type HuePickerProps = {
   width?: string | number
@@ -11,7 +11,7 @@ export type HuePickerProps = {
   direction?: string
   pointer?: typeof HuePointer
   className?: string
-  styles?: Record<string, JSX.CSSProperties>
+  styles?: Record<string, CSSProperties>
 }
 
 export function HuePicker(_props: HuePickerProps) {
@@ -28,7 +28,7 @@ export function HuePicker(_props: HuePickerProps) {
   )
   const { colors, changeColor } = useColorPicker()
 
-  const styles = merge<Record<string, JSX.CSSProperties>, Record<string, JSX.CSSProperties>>(
+  const styles = merge<Record<string, CSSProperties>, Record<string, CSSProperties>>(
     {
       picker: {
         position: 'relative',

@@ -2,16 +2,14 @@ import {
   Accessor,
   Context,
   createContext,
-  createEffect,
   createMemo,
   createSignal,
-  JSX,
-  mergeProps,
   useContext,
 } from 'solid-js'
 import { ChangeColor, Color, ColorResult } from '../../types'
 import * as color from '../../helpers/color'
 import { debounce } from 'lodash-es'
+import { mergeProps, CSSProperties, createEffectWrite, VNode } from '../../compat'
 
 export interface ColorPickerContextType {
   colors: Accessor<ColorResult>
@@ -22,7 +20,7 @@ export interface ColorPickerContextType {
 export const ColorPickerContext = createContext<ColorPickerContextType | undefined>(undefined)
 
 export interface ColorPickerProps {
-  children?: JSX.Element
+  children?: VNode
   defaultColor?: Color
   color?: Color
   onChange?: (color: ColorResult, event?: Event) => void
@@ -37,11 +35,14 @@ export function ColorPickerProvider(_props: ColorPickerProps) {
     ...color.toState(props.color ?? props.defaultColor, 0),
   })
 
-  createEffect(() => {
-    if (props.color) {
-      setColors({ ...color.toState(props.color, 0) })
-    }
-  })
+  createEffectWrite(
+    () => props.color,
+    (colorValue) => {
+      if (colorValue) {
+        setColors({ ...color.toState(colorValue, 0) })
+      }
+    },
+  )
 
   const handler = (fn: any, data: any, event: any) => fn(data, event)
   const debouncedChangeHandler = createMemo(() => debounce(handler, 100), [])
@@ -86,7 +87,7 @@ export function useColorPicker() {
   return useContext(ColorPickerContext as Context<ColorPickerContextType>)
 }
 
-export function withColorPicker<T extends object>(Component: (props: T) => JSX.Element) {
+export function withColorPicker<T extends object>(Component: (props: T) => VNode) {
   return (props: T & Omit<ColorPickerProps, 'children'>) => (
     <ColorPickerProvider {...props}>
       <Component {...props} />

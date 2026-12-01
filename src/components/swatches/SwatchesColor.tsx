@@ -1,8 +1,8 @@
-import { JSX, mergeProps } from 'solid-js'
 import { getContrastingColor } from '../../helpers/color'
 import { Color } from '../../types'
 import { Swatch } from '../_common'
 import { CheckIcon } from '../_common'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 interface Props {
   color: string
@@ -33,7 +33,7 @@ export default function SwatchesColor(_props: Props) {
         display: active ? 'block' : 'none',
         margin: '0 auto',
       },
-    } as Record<string, JSX.CSSProperties>
+    } as Record<string, CSSProperties>
   }
 
   return (

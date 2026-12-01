@@ -1,6 +1,6 @@
-import { JSX, mergeProps } from 'solid-js'
 import { HexColor, RgbColor } from '../../types'
 import { EditableInput } from '../_common'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 interface Props {
   hex: HexColor
@@ -69,7 +69,7 @@ export default function CompactFields(_props: Props) {
         'font-size': '12px',
         color: '#999',
       },
-    } as Record<string, JSX.CSSProperties>
+    } as Record<string, CSSProperties>
   }
 
   const handleChange = (data: any, e: Event) => {

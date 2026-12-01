@@ -2,15 +2,15 @@ import * as color from '../../helpers/color'
 import { HexColor } from '../../types'
 import { Checkboard, EditableInput, useColorPicker, withColorPicker } from '../_common'
 import BlockSwatches from './BlockSwatches'
-import { JSX, mergeProps } from 'solid-js'
 import { merge } from 'lodash-es'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 export type BlockPickerProps = {
   width?: string | number
   colors?: string[]
   triangle?: 'top' | 'hide'
   className?: string
-  styles?: Record<string, JSX.CSSProperties>
+  styles?: Record<string, CSSProperties>
 }
 
 export const Block = (_props: BlockPickerProps) => {
@@ -51,7 +51,7 @@ export const Block = (_props: BlockPickerProps) => {
   const styles = () => {
     const width = typeof props.width === 'number' ? `${props.width}px` : props.width
     const { triangle, styles } = props
-    return merge<Record<string, JSX.CSSProperties>, Record<string, JSX.CSSProperties>>(
+    return merge<Record<string, CSSProperties>, Record<string, CSSProperties>>(
       {
         card: {
           width,

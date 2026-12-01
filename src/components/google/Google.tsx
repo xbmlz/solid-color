@@ -1,13 +1,13 @@
 import { merge } from 'lodash-es'
-import { JSX, mergeProps } from 'solid-js'
 import { Hue, Saturation, useColorPicker, withColorPicker } from '../_common'
 import GoogleFields from './GoogleFields'
 import GooglePointer from './GooglePointer'
 import GooglePointerCircle from './GooglePointerCircle'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 export type GooglePickerProps = {
   width?: string | number
-  styles?: Record<string, JSX.CSSProperties>
+  styles?: Record<string, CSSProperties>
   header?: string
   className?: string
 }
@@ -26,7 +26,7 @@ export function Google(_props: GooglePickerProps) {
 
   const styles = () => {
     const width = typeof props.width === 'number' ? `${props.width}px` : props.width
-    return merge<Record<string, JSX.CSSProperties>, Record<string, JSX.CSSProperties>>(
+    return merge<Record<string, CSSProperties>, Record<string, CSSProperties>>(
       {
         picker: {
           width,

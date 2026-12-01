@@ -1,9 +1,9 @@
-import { JSX, mergeProps } from 'solid-js'
 
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 interface Props {
   onClick?: () => void
   label?: string
-  children?: JSX.Element
+  children?: VNode
   active?: boolean
 }
 
@@ -24,7 +24,7 @@ export default function PhotoshopButton(_props: Props) {
         'margin-bottom': '10px',
         cursor: 'pointer',
       },
-    } as Record<string, JSX.CSSProperties>
+    } as Record<string, CSSProperties>
   }
   return (
     <div style={styles().button} onClick={props.onClick}>

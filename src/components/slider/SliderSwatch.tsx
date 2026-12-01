@@ -1,5 +1,5 @@
-import { JSX, mergeProps } from 'solid-js'
 import { HslColor } from '../../types'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 interface Props {
   hsl: HslColor
@@ -34,7 +34,7 @@ export default function SliderSwatch(_props: Props) {
           : undefined,
         transform: active ? 'scaleY(1.8)' : undefined,
       },
-    } as Record<string, JSX.CSSProperties>
+    } as Record<string, CSSProperties>
   }
 
   const handleClick = (e: Event) => {

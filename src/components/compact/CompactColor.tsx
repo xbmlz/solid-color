@@ -1,6 +1,6 @@
-import { JSX, mergeProps } from 'solid-js'
 import { getContrastingColor } from '../../helpers/color'
 import { Swatch } from '../_common'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 interface Props {
   color: string
@@ -36,7 +36,7 @@ export default function CompactColor(_props: Props) {
         'border-radius': '50%',
         opacity: active ? 1 : 0,
       },
-    } as Record<string, JSX.CSSProperties>
+    } as Record<string, CSSProperties>
   }
 
   return (

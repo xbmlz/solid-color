@@ -1,8 +1,8 @@
-import { JSX, mergeProps } from 'solid-js'
 import * as color from '../../helpers/color'
 import { ChangeColor, HexColor, HslColor, RgbColor } from '../../types'
 
 import { EditableInput } from '../_common'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 export interface SliderPickerProps {
   onChange?: (color: ChangeColor, event: Event) => void
@@ -53,7 +53,7 @@ export const SketchFields = (_props: SliderPickerProps) => {
         'padding-bottom': '4px',
         'text-transform': 'capitalize',
       },
-    } as Record<string, JSX.CSSProperties>
+    } as Record<string, CSSProperties>
   }
 
   const handleChange = (data: any, e: Event) => {

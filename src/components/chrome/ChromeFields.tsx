@@ -1,7 +1,8 @@
-import { createEffect, createSignal, JSX, mergeProps, Show } from 'solid-js'
+import { createSignal, Show } from 'solid-js'
 import { ChangeColor, HexColor, HslColor, RgbColor } from '../../types'
 import * as color from '../../helpers/color'
 import { EditableInput, UnfoldMoreHorizontalIcon } from '../_common'
+import { CSSProperties, VNode, createEffectWrite, mergeProps } from '../../compat'
 
 interface Props {
   view?: 'hex' | 'rgb' | 'hsl'
@@ -16,17 +17,14 @@ export default function ChromeFields(_props: Props) {
   const props = mergeProps({ view: 'hex' }, _props)
   const [view, setView] = createSignal(props.view)
 
-  createEffect(() => {
-    if (props.hsl.a !== 1 && view() === 'hex') {
-      setView('rgb')
-    }
-  }, [])
-
-  createEffect(() => {
-    if (props.hsl.a !== 1 && view() === 'hex') {
-      setView('rgb')
-    }
-  }, [props])
+  createEffectWrite(
+    () => props.hsl.a !== 1 && view() === 'hex',
+    (shouldSwitch) => {
+      if (shouldSwitch) {
+        setView('rgb')
+      }
+    },
+  )
 
   function toggleViews() {
     if (view() === 'hex') {
@@ -181,7 +179,7 @@ export default function ChromeFields(_props: Props) {
         border: '1px transparent solid',
         'border-radius': '5px',
       },
-    } as Record<string, JSX.CSSProperties>
+    } as Record<string, CSSProperties>
   }
 
   return (

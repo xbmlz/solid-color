@@ -1,6 +1,6 @@
-import { JSX, mergeProps } from 'solid-js'
 import { HslColor } from '../../types'
 import SliderSwatch from './SliderSwatch'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 interface Props {
   onClick: any
@@ -9,7 +9,7 @@ interface Props {
 
 export default function SliderSwatches(_props: Props) {
   const props = mergeProps({}, _props)
-  const styles: Record<string, JSX.CSSProperties> = {
+  const styles: Record<string, CSSProperties> = {
     swatches: {
       'margin-top': '20px',
     },

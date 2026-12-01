@@ -1,8 +1,9 @@
 import { merge } from 'lodash-es'
-import { JSX, mergeProps, onCleanup } from 'solid-js'
+import { onCleanup } from 'solid-js'
 import { HslColor, RgbColor } from '../../types'
 import * as alpha from '../../helpers/alpha'
 import { Checkboard } from './Checkboard'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 export interface AlphaProps {
   rgb: RgbColor
@@ -12,8 +13,8 @@ export interface AlphaProps {
   a?: number
   radius?: number
   shadow?: string
-  styles?: JSX.CSSProperties
-  pointer?: <T extends object>(props: T) => JSX.Element
+  styles?: CSSProperties
+  pointer?: <T extends object>(props: T) => VNode
   onChange?: (data: any, e: Event) => void
 }
 
@@ -29,7 +30,7 @@ export const Alpha = (_props: AlphaProps) => {
 
   const styles = () => {
     const { rgb } = props
-    return merge<Record<string, JSX.CSSProperties>, Record<string, JSX.CSSProperties>>(
+    return merge<Record<string, CSSProperties>, Record<string, CSSProperties>>(
       {
         alpha: {
           position: 'absolute',

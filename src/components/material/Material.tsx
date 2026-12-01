@@ -1,12 +1,12 @@
 import { merge } from 'lodash-es'
-import { JSX, mergeProps } from 'solid-js'
 import { ChangeColor, RgbColor } from '../../types'
 import { EditableInput, Raised } from '../_common'
 import { useColorPicker, withColorPicker } from '../_common/ColorPicker'
 import { isValidHex } from '../../helpers/color'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 export type MaterialPickerProps = {
-  styles?: Record<string, JSX.CSSProperties>
+  styles?: Record<string, CSSProperties>
   className?: string
 }
 
@@ -14,7 +14,7 @@ export function Material(_props: MaterialPickerProps) {
   const props = mergeProps({ styles: {}, className: '' }, _props)
   const { colors, changeColor } = useColorPicker()
   const styles = () => {
-    return merge<Record<string, JSX.CSSProperties>, Record<string, JSX.CSSProperties>>(
+    return merge<Record<string, CSSProperties>, Record<string, CSSProperties>>(
       {
         material: {
           width: '98px',

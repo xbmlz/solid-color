@@ -1,12 +1,12 @@
 import { merge } from 'lodash-es'
-import { JSX, mergeProps } from 'solid-js'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 export interface RaisedProps {
   background?: string
   zDepth?: 0 | 1 | 2 | 3 | 4 | 5
   radius?: number
-  styles?: Record<string, JSX.CSSProperties>
-  children?: JSX.Element
+  styles?: Record<string, CSSProperties>
+  children?: VNode
 }
 
 export function Raised(_props: RaisedProps) {
@@ -19,7 +19,7 @@ export function Raised(_props: RaisedProps) {
     },
     _props,
   )
-  const styles = merge<Record<string, JSX.CSSProperties>, Record<string, JSX.CSSProperties>>(
+  const styles = merge<Record<string, CSSProperties>, Record<string, CSSProperties>>(
     {
       wrap: {
         position: 'relative',

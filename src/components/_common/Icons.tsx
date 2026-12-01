@@ -1,5 +1,5 @@
-import { mergeProps } from 'solid-js'
 
+import { mergeProps } from '../../compat'
 interface IconProps {
   width?: number | string
   height?: number | string

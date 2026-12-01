@@ -1,6 +1,7 @@
-import { createSignal, JSX, mergeProps } from 'solid-js'
+import { createSignal } from 'solid-js'
 import { HexColor } from '../../types'
 import { Swatch } from '../_common'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 interface Props {
   circleSize?: number
@@ -41,7 +42,7 @@ export const CircleSwatch = (_props: Props) => {
         transition: '100ms box-shadow ease',
         transform: hover() ? 'scale(1.2)' : undefined,
       },
-    } as Record<string, JSX.CSSProperties>
+    } as Record<string, CSSProperties>
   }
 
   return (

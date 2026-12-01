@@ -1,5 +1,5 @@
 import * as checkboard from '../../helpers/checkboard'
-import { JSX, mergeProps } from 'solid-js'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 export type CheckboardProps = {
   size?: number
@@ -8,7 +8,7 @@ export type CheckboardProps = {
   renderers?: any
   borderRadius?: string | number
   boxShadow?: string
-  children?: JSX.Element
+  children?: VNode
 }
 
 export function Checkboard(_props: CheckboardProps) {
@@ -31,7 +31,7 @@ export function Checkboard(_props: CheckboardProps) {
         position: 'absolute',
         inset: '0px',
         background: `url(${checkboard.get(white, grey, size, renderers.canvas)}) center left`,
-      } as JSX.CSSProperties,
+      } as CSSProperties,
     }
   }
 

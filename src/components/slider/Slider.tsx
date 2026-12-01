@@ -1,12 +1,12 @@
 import { merge } from 'lodash-es'
-import { JSX, mergeProps } from 'solid-js'
 import { Hue, useColorPicker, withColorPicker } from '../_common'
 import SliderPointer from './SliderPointer'
 import SliderSwatches from './SliderSwatches'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 export type SliderPickerProps = {
   pointer?: typeof SliderPointer
-  styles?: Record<string, JSX.CSSProperties>
+  styles?: Record<string, CSSProperties>
   className?: string
 }
 
@@ -21,7 +21,7 @@ const Slider = (_props: SliderPickerProps) => {
   )
   const { colors, changeColor } = useColorPicker()
 
-  const styles = merge<Record<string, JSX.CSSProperties>, Record<string, JSX.CSSProperties>>(
+  const styles = merge<Record<string, CSSProperties>, Record<string, CSSProperties>>(
     {
       hue: {
         height: '12px',

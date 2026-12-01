@@ -1,8 +1,9 @@
 import { merge } from 'lodash-es'
-import { createEffect, createSignal, JSX, mergeProps, onCleanup, Show } from 'solid-js'
+import { createSignal, onCleanup, Show } from 'solid-js'
+import { CSSProperties, VNode, createEffectWrite, mergeProps } from '../../compat'
 
 export interface EditableInputProps {
-  styles: Record<string, JSX.CSSProperties>
+  styles: Record<string, CSSProperties>
   value?: string | number
   label?: string
   hideLabel?: boolean
@@ -102,15 +103,18 @@ export function EditableInput(_props: EditableInputProps) {
     }
   }
 
-  createEffect(() => {
-    setState({
-      value: String(props.value).toUpperCase(),
-      blurValue: '',
-    })
-  })
+  createEffectWrite(
+    () => props.value,
+    (value) => {
+      setState({
+        value: String(value).toUpperCase(),
+        blurValue: '',
+      })
+    },
+  )
 
   const styles = () => {
-    return merge<Record<string, JSX.CSSProperties>, Record<string, JSX.CSSProperties>>(
+    return merge<Record<string, CSSProperties>, Record<string, CSSProperties>>(
       {
         wrap: {
           position: 'relative',

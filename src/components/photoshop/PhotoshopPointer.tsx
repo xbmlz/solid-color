@@ -1,7 +1,7 @@
-import { JSX } from 'solid-js'
 
+import { CSSProperties, VNode } from '../../compat'
 export default function PhotoshopPointerCircle() {
-  const triangleStyles: JSX.CSSProperties = {
+  const triangleStyles: CSSProperties = {
     width: 0,
     height: 0,
     'border-style': 'solid',
@@ -12,7 +12,7 @@ export default function PhotoshopPointerCircle() {
     left: '1px',
   }
 
-  const triangleBorderStyles: JSX.CSSProperties = {
+  const triangleBorderStyles: CSSProperties = {
     width: 0,
     height: 0,
     'border-style': 'solid',
@@ -20,7 +20,7 @@ export default function PhotoshopPointerCircle() {
     'border-color': 'transparent transparent transparent #555',
   }
 
-  const styles: Record<string, JSX.CSSProperties> = {
+  const styles: Record<string, CSSProperties> = {
     left: {
       ...triangleBorderStyles,
       transform: 'translate(-13px, -4px)',

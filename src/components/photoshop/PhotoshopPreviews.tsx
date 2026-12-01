@@ -1,5 +1,5 @@
-import { JSX, mergeProps } from 'solid-js'
 import { RgbColor } from '../../types'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 interface Props {
   rgb: RgbColor
@@ -33,7 +33,7 @@ export default function PhotoshopPreviews(_props: Props) {
         color: '#000',
         'text-align': 'center',
       },
-    } as Record<string, JSX.CSSProperties>
+    } as Record<string, CSSProperties>
   }
 
   return (

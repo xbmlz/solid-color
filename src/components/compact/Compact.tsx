@@ -1,13 +1,14 @@
 import { merge } from 'lodash-es'
-import { For, JSX, mergeProps } from 'solid-js'
+import { For } from 'solid-js'
 import * as color from '../../helpers/color'
 import { Raised, useColorPicker, withColorPicker } from '../_common'
 import CompactColor from './CompactColor'
 import CompactFields from './CompactFields'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 export type CompactPickerProps = {
   colors?: string[]
-  styles?: Record<string, JSX.CSSProperties>
+  styles?: Record<string, CSSProperties>
   className?: string
 }
 
@@ -59,7 +60,7 @@ export function Compact(_props: CompactPickerProps) {
   )
   const { colors: currentColors, changeColor } = useColorPicker()
 
-  const styles = merge<Record<string, JSX.CSSProperties>, Record<string, JSX.CSSProperties>>(
+  const styles = merge<Record<string, CSSProperties>, Record<string, CSSProperties>>(
     {
       Compact: {
         background: '#f6f6f6',

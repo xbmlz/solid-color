@@ -1,6 +1,7 @@
-import { For, JSX, mergeProps } from 'solid-js'
+import { For } from 'solid-js'
 import { ChangeColor } from '../../types'
 import { Swatch } from '../_common'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 interface Props {
   colors: (string | { color: string; title?: string })[]
@@ -29,7 +30,7 @@ export default function SketchPresetColors(_props: Props) {
         'border-radius': '3px',
         'box-shadow': 'inset 0 0 0 1px rgba(0,0,0,.15)',
       },
-    } as Record<string, JSX.CSSProperties>
+    } as Record<string, CSSProperties>
   }
 
   const handleClick = (hex: string, e: MouseEvent) => {

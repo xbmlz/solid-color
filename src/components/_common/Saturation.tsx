@@ -1,27 +1,24 @@
 import { merge } from 'lodash-es'
-import { createEffect, JSX, mergeProps } from 'solid-js'
+import { onCleanup } from 'solid-js'
 import { calculateChange } from '../../helpers/saturation'
 import { ChangeColor, HslColor, HsvColor } from '../../types'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 export type SaturationProps = {
   hsl: HslColor
   hsv: HsvColor
-  pointer?: JSX.Element
+  pointer?: VNode
   onChange?: (color: ChangeColor, event?: Event) => void
-  shadow?: JSX.CSSProperties['box-shadow']
-  radius?: JSX.CSSProperties['border-radius']
-  styles?: JSX.CSSProperties
+  shadow?: CSSProperties['box-shadow']
+  radius?: CSSProperties['border-radius']
+  styles?: CSSProperties
 }
 
 export function Saturation(_props: SaturationProps) {
   const props = mergeProps({ styles: {} }, _props)
   let container: HTMLDivElement
 
-  createEffect(() => {
-    return () => {
-      unbindEventListeners()
-    }
-  }, [])
+  onCleanup(() => unbindEventListeners())
 
   function handleChange(event: MouseEvent | TouchEvent) {
     if (props.onChange) {
@@ -51,7 +48,7 @@ export function Saturation(_props: SaturationProps) {
 
   const styles = () => {
     const { hsv, hsl, shadow, radius, styles } = props
-    return merge<Record<string, JSX.CSSProperties>, Record<string, JSX.CSSProperties>>(
+    return merge<Record<string, CSSProperties>, Record<string, CSSProperties>>(
       {
         color: {
           position: 'absolute',

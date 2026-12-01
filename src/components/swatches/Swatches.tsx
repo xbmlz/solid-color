@@ -1,14 +1,15 @@
 import { merge } from 'lodash-es'
-import { For, JSX, mergeProps } from 'solid-js'
+import { For } from 'solid-js'
 import { Color } from '../../types'
 import { Raised, useColorPicker, withColorPicker } from '../_common'
 import SwatchesGroup from './SwatchesGroup'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 export type SwatchesPickerProps = {
   width?: string | number
   height?: string | number
   className?: string
-  styles?: Record<string, JSX.CSSProperties>
+  styles?: Record<string, CSSProperties>
   colors?: string[][]
 }
 
@@ -48,7 +49,7 @@ export function Swatches(_props: SwatchesPickerProps) {
   const styles = () => {
     const width = typeof props.width === 'number' ? `${props.width}px` : props.width
     const height = typeof props.height === 'number' ? `${props.height}px` : props.height
-    return merge<Record<string, JSX.CSSProperties>, Record<string, JSX.CSSProperties>>(
+    return merge<Record<string, CSSProperties>, Record<string, CSSProperties>>(
       {
         picker: {
           width,

@@ -1,11 +1,11 @@
-import { JSX } from 'solid-js'
 
+import { CSSProperties, VNode } from '../../compat'
 interface Props {
   direction?: string
 }
 
 export default function SliderPointer({ direction }: Props) {
-  const styles: Record<string, JSX.CSSProperties> = {
+  const styles: Record<string, CSSProperties> = {
     picker: {
       width: '18px',
       height: '18px',

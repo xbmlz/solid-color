@@ -1,15 +1,15 @@
-import { JSX, mergeProps } from 'solid-js'
 import { Alpha, useColorPicker, withColorPicker } from '../_common'
 import AlphaPointer from './AlphaPointer'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 export type AlphaPickerProps = {
   width?: string | number
   height?: string | number
   direction?: string
-  pointer?: <T extends object>(props: T) => JSX.Element
+  pointer?: <T extends object>(props: T) => VNode
   renderers?: any
   className?: string
-  style?: Record<string, JSX.CSSProperties>
+  style?: Record<string, CSSProperties>
 }
 
 export function AlphaPicker(_props: AlphaPickerProps) {
@@ -26,7 +26,7 @@ export function AlphaPicker(_props: AlphaPickerProps) {
 
   const { colors: currentColors, changeColor } = useColorPicker()
 
-  const styles: Record<string, JSX.CSSProperties> = {
+  const styles: Record<string, CSSProperties> = {
     picker: {
       position: 'relative',
       width: props.width,

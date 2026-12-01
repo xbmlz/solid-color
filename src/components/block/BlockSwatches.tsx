@@ -1,6 +1,7 @@
 import { HexColor } from '../../types'
 import { Swatch } from '../_common'
-import { JSX, For } from 'solid-js'
+import { For } from 'solid-js'
+import { CSSProperties, VNode } from '../../compat'
 
 interface Props {
   colors: string[]
@@ -8,7 +9,7 @@ interface Props {
 }
 
 export const BlockSwatches = ({ colors, onClick }: Props) => {
-  const styles: Record<string, JSX.CSSProperties> = {
+  const styles: Record<string, CSSProperties> = {
     swatches: {
       'margin-right': '-10px',
     },

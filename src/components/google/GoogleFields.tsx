@@ -1,7 +1,8 @@
-import { createEffect, createSignal, JSX, mergeProps } from 'solid-js'
+import { createSignal } from 'solid-js'
 import * as color from '../../helpers/color'
 import { ChangeColor, HexColor, HslColor, HsvColor, RgbColor } from '../../types'
 import { EditableInput } from '../_common'
+import { CSSProperties, createMemo, mergeProps } from '../../compat'
 
 interface Props {
   rgb: RgbColor
@@ -14,23 +15,9 @@ interface Props {
 export default function GoogleFields(_props: Props) {
   const props = mergeProps({}, _props)
 
-  const [rgbValue, setRgbValue] = createSignal('')
-  const [hslValue, setHslValue] = createSignal('')
-  const [hsvValue, setHsvValue] = createSignal('')
-
-  createEffect(() => {
-    setRgbValue(`${props.rgb.r}, ${props.rgb.g}, ${props.rgb.b}`)
-    setHslValue(
-      `${Math.round(props.hsl.h)}°, ${Math.round(props.hsl.s * 100)}%, ${Math.round(
-        props.hsl.l * 100,
-      )}%`,
-    )
-    setHsvValue(
-      `${Math.round(props.hsv.h)}°, ${Math.round(props.hsv.s * 100)}%, ${Math.round(
-        props.hsv.v * 100,
-      )}%`,
-    )
-  }, [props.rgb, props.hsl, props.hsv])
+  const rgbValue = createMemo(() => `${props.rgb.r}, ${props.rgb.g}, ${props.rgb.b}`)
+  const hslValue = createMemo(() => `${Math.round(props.hsl.h)}, ${Math.round(props.hsl.s * 100)}%, ${Math.round(props.hsl.l * 100)}%`)
+  const hsvValue = createMemo(() => `${Math.round(props.hsv.h)}, ${Math.round(props.hsv.s * 100)}%, ${Math.round(props.hsv.v * 100)}%`)
   const handleChange = (data: any, e: Event) => {
     if (data.hex) {
       color.isValidHex(data.hex) &&
@@ -103,7 +90,7 @@ export default function GoogleFields(_props: Props) {
     }
   }
 
-  const styles: Record<string, JSX.CSSProperties> = {
+  const styles: Record<string, CSSProperties> = {
     wrap: {
       display: 'flex',
       height: '100px',

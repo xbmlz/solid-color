@@ -1,8 +1,8 @@
-import { JSX, mergeProps } from 'solid-js'
 import * as color from '../../helpers/color'
 import { HexColor, HsvColor, RgbColor } from '../../types'
 
 import { EditableInput } from '../_common'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 interface Props {
   rgb: RgbColor
@@ -13,7 +13,7 @@ interface Props {
 
 export default function PhotoshopPicker(_props: Props) {
   const props = mergeProps({}, _props)
-  const styles: Record<string, JSX.CSSProperties> = {
+  const styles: Record<string, CSSProperties> = {
     fields: {
       'padding-top': '5px',
       'padding-bottom': '9px',

@@ -1,6 +1,7 @@
-import { For, JSX, mergeProps } from 'solid-js'
+import { For } from 'solid-js'
 import { Color, HexColor } from '../../types'
 import SwatchesColor from './SwatchesColor'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 type Props = {
   onClick: (color: Color, event: Event) => void
@@ -10,7 +11,7 @@ type Props = {
 
 export default function SwatchesGroup(_props: Props) {
   const props = mergeProps({}, _props)
-  const styles: Record<string, JSX.CSSProperties> = {
+  const styles: Record<string, CSSProperties> = {
     group: {
       'padding-bottom': '10px',
       width: '40px',

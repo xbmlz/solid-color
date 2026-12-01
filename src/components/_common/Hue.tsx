@@ -1,15 +1,16 @@
-import { JSX, mergeProps, onCleanup } from 'solid-js'
+import { onCleanup } from 'solid-js'
 import { calculateChange } from '../../helpers/hue'
 import { HslColor } from '../../types'
+import { CSSProperties, VNode, mergeProps } from '../../compat'
 
 interface HueProps {
-  children?: JSX.Element
+  children?: VNode
   direction?: string
   radius?: number | string
   shadow?: string
   hsl: HslColor
-  styles?: JSX.CSSProperties
-  pointer?: <T extends object>(props: T) => JSX.Element
+  styles?: CSSProperties
+  pointer?: <T extends object>(props: T) => VNode
   onChange?: (data: HslColor, e: MouseEvent) => void
 }
 
@@ -51,7 +52,7 @@ export function Hue(_props: HueProps) {
         background: '#fff',
         transform: 'translateX(-2px)',
       },
-    } as Record<string, JSX.CSSProperties>
+    } as Record<string, CSSProperties>
   }
 
   const handleChange = (e: MouseEvent) => {
