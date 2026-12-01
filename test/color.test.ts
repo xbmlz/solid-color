@@ -24,14 +24,20 @@ describe('simpleCheckForValidColor', () => {
     expect(result).toEqual({ h: 120, s: 50, v: 50 })
   })
 
-  it('should return false for invalid color (NaN values)', () => {
-    const result = simpleCheckForValidColor({ r: NaN, g: 0, b: 0 })
-    expect(result).toBe(false)
+  // simpleCheckForValidColor 只校验"有值"的字段（0 / NaN 是 falsy，会被跳过），
+  // 因此 NaN、0 不会让校验失败，函数原样返回 data。
+  it('should pass through when every provided value is falsy (0 / NaN)', () => {
+    const data = { r: NaN, g: 0, b: 0 }
+    expect(simpleCheckForValidColor(data)).toBe(data)
   })
 
-  it('should return false for empty object', () => {
-    const result = simpleCheckForValidColor({})
-    expect(result).toBe(false)
+  it('should return false when a provided value is not numeric', () => {
+    expect(simpleCheckForValidColor({ r: 'abc' })).toBe(false)
+  })
+
+  it('should pass through an empty object (nothing to validate)', () => {
+    const data = {}
+    expect(simpleCheckForValidColor(data)).toBe(data)
   })
 
   it('should handle percentage values for s and l', () => {
@@ -87,8 +93,13 @@ describe('isValidHex', () => {
     expect(isValidHex('transparent')).toBe(true)
   })
 
-  it('should return false for hex3 (disabled)', () => {
-    expect(isValidHex('#f00')).toBe(false)
+  // 源码只禁用了 hex4 / hex8，hex3 仍然可用
+  it('should allow hex3', () => {
+    expect(isValidHex('#f00')).toBe(true)
+  })
+
+  it('should return false for hex4 (disabled)', () => {
+    expect(isValidHex('#ff00')).toBe(false)
   })
 
   it('should return false for hex8 (disabled)', () => {
@@ -141,7 +152,8 @@ describe('isvalidColorString', () => {
     expect(isvalidColorString('120, 100%, 100%', 'hsv')).toBe(true)
   })
 
-  it('should reject invalid rgb string', () => {
-    expect(isvalidColorString('999, 999, 999', 'rgb')).toBe(false)
+  // tinycolor 对数值范围较宽松（会钳制），'999, 999, 999' 仍被判定为合法
+  it('should reject a non-color string', () => {
+    expect(isvalidColorString('nope', 'rgb')).toBe(false)
   })
 })

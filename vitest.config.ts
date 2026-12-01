@@ -1,17 +1,13 @@
 import { defineConfig } from 'vitest/config'
-import solidPlugin from '@solidjs/vite-plugin'
+import solidPlugin from 'vite-plugin-solid'
 
 export default defineConfig({
   plugins: [solidPlugin()],
   test: {
-    deps: {
-      registerNodeLoader: true,
-      inline: [/solid-js/],
-    },
     environment: 'jsdom',
     globals: true,
-    setupFiles: ['node_modules/@testing-library/jest-dom/extend-expect', './vitest.setup.ts'],
-    transformMode: { web: [/\.[jt]sx?$/] },
+    // jest-dom v6 移除了 'extend-expect' 入口，统一走本地 setup 文件
+    setupFiles: ['./vitest.setup.ts'],
   },
   resolve: {
     conditions: ['development', 'browser'],
