@@ -58,7 +58,7 @@ export function Compact(_props: CompactPickerProps) {
     },
     _props,
   )
-  const { colors: currentColors, changeColor } = useColorPicker()
+  const { colors: currentColors, changeColor, hexWithAlpha } = useColorPicker()
 
   const styles = merge<Record<string, CSSProperties>, Record<string, CSSProperties>>(
     {
@@ -81,7 +81,7 @@ export function Compact(_props: CompactPickerProps) {
 
   const handleChange = (data: any, e: Event) => {
     if (data.hex) {
-      color.isValidHex(data.hex) &&
+      color.isValidHex(data.hex, hexWithAlpha()) &&
         changeColor(
           {
             hex: data.hex,

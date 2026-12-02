@@ -11,14 +11,16 @@ interface Props {
   hsl: HslColor
   hex: HexColor
   disableAlpha?: boolean
+  hexWithAlpha?: boolean
 }
 
 export default function ChromeFields(_props: Props) {
   const props = mergeProps({ view: 'hex' }, _props)
   const [view, setView] = createSignal(props.view)
 
+  // 开启 hexWithAlpha 后,半透明颜色依然可以用 hex 编辑
   createEffectWrite(
-    () => props.hsl.a !== 1 && view() === 'hex',
+    () => props.hsl.a !== 1 && view() === 'hex' && !props.hexWithAlpha,
     (shouldSwitch) => {
       if (shouldSwitch) {
         setView('rgb')
@@ -32,7 +34,7 @@ export default function ChromeFields(_props: Props) {
     } else if (view() === 'rgb') {
       setView('hsl')
     } else if (view() === 'hsl') {
-      if (props.hsl.a === 1) {
+      if (props.hsl.a === 1 || props.hexWithAlpha) {
         setView('hex')
       } else {
         setView('rgb')
@@ -42,7 +44,7 @@ export default function ChromeFields(_props: Props) {
 
   function handleChange(data: any, e: Event) {
     if (data.hex) {
-      color.isValidHex(data.hex) &&
+      color.isValidHex(data.hex, props.hexWithAlpha) &&
         props.onChange(
           {
             hex: data.hex,

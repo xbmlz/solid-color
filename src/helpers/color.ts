@@ -22,17 +22,20 @@ export const simpleCheckForValidColor = (data: any) => {
   return checked === passed ? data : false
 }
 
-export const toState = (data: any, oldHue?: number) => {
+export const toState = (data: any, oldHue?: number, hexWithAlpha = false) => {
   const color = data.hex ? tinycolor(data.hex) : tinycolor(data)
   const hsl = color.toHsl()
   const hsv = color.toHsv()
   const rgb = color.toRgb()
-  const hex = color.toHex()
+  const alpha = color.getAlpha()
+  // 6 位（#rrggbb）为默认;开启 hexWithAlpha 后半透明色输出 8 位（#rrggbbaa）
+  const hex = hexWithAlpha && alpha < 1 ? color.toHex8() : color.toHex()
   if (hsl.s === 0) {
     hsl.h = oldHue || 0
     hsv.h = oldHue || 0
   }
-  const transparent = hex === '000000' && rgb.a === 0
+  // 用 rgb + alpha 判定，避免 hexWithAlpha 下 8 位串绕过该分支
+  const transparent = alpha === 0 && rgb.r === 0 && rgb.g === 0 && rgb.b === 0
 
   return {
     hsl,
@@ -44,13 +47,24 @@ export const toState = (data: any, oldHue?: number) => {
   }
 }
 
-export const isValidHex = (hex: any) => {
+export const isValidHex = (hex: any, hexWithAlpha = false) => {
   if (hex === 'transparent') {
     return true
   }
-  // disable hex4 and hex8
-  const lh = String(hex).charAt(0) === '#' ? 1 : 0
-  return hex.length !== 4 + lh && hex.length < 7 + lh && tinycolor(hex).isValid()
+  const value = String(hex)
+  const lh = value.charAt(0) === '#' ? 1 : 0
+  const len = value.length
+  // hex4（#rgba）保持禁用
+  // hex8（#rrggbbaa）仅在开启 hexWithAlpha 时接受
+  if (len === 8 + lh) {
+    return hexWithAlpha && tinycolor(value).isValid()
+  }
+  const isShort = len === 3 + lh
+  const isFull = len === 6 + lh
+  if (!isShort && !isFull) {
+    return false
+  }
+  return tinycolor(value).isValid()
 }
 
 export const getContrastingColor = (data: any) => {

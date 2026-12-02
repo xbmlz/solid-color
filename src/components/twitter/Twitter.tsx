@@ -34,7 +34,7 @@ export const Twitter = (_props: TwitterPickerProps) => {
     },
     _props,
   )
-  const { colors: currentColors, changeColor } = useColorPicker()
+  const { colors: currentColors, changeColor, hexWithAlpha } = useColorPicker()
 
   const styles = () => {
     const width = typeof props.width === 'number' ? `${props.width}px` : props.width
@@ -118,7 +118,7 @@ export const Twitter = (_props: TwitterPickerProps) => {
   }
 
   const handleChange = (hexcode: string, e: Event) => {
-    color.isValidHex(hexcode) &&
+    color.isValidHex(hexcode, hexWithAlpha()) &&
       changeColor(
         {
           hex: hexcode,

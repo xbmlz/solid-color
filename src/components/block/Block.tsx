@@ -34,11 +34,11 @@ export const Block = (_props: BlockPickerProps) => {
     },
     _props,
   )
-  const { colors: currentColors, changeColor } = useColorPicker()
+  const { colors: currentColors, changeColor, hexWithAlpha } = useColorPicker()
 
   const transparent = currentColors().hex === 'transparent'
   const handleChange = (hexCode: HexColor, e: Event) => {
-    color.isValidHex(hexCode) &&
+    color.isValidHex(hexCode, hexWithAlpha()) &&
       changeColor(
         {
           hex: hexCode,

@@ -9,6 +9,7 @@ interface Props {
   hsv: HsvColor
   hex: HexColor
   onChange: (data: any, event: Event) => void
+  hexWithAlpha?: boolean
 }
 
 export default function PhotoshopPicker(_props: Props) {
@@ -85,7 +86,7 @@ export default function PhotoshopPicker(_props: Props) {
 
   const handleChange = (data: any, e: Event) => {
     if (data['#']) {
-      color.isValidHex(data['#']) &&
+      color.isValidHex(data['#'], props.hexWithAlpha) &&
         props.onChange(
           {
             hex: data['#'],

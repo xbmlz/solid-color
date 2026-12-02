@@ -10,6 +10,7 @@ export interface SliderPickerProps {
   hsl: HslColor
   hex: HexColor
   disableAlpha?: boolean
+  hexWithAlpha?: boolean
 }
 
 export const SketchFields = (_props: SliderPickerProps) => {
@@ -58,7 +59,7 @@ export const SketchFields = (_props: SliderPickerProps) => {
 
   const handleChange = (data: any, e: Event) => {
     if (typeof data !== 'string' && 'hex' in data) {
-      color.isValidHex(data.hex) &&
+      color.isValidHex(data.hex, props.hexWithAlpha) &&
         props.onChange(
           {
             hex: data.hex,

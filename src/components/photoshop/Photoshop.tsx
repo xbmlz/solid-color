@@ -25,7 +25,7 @@ function Photoshop(_props: PhotoshopPickerProps) {
     },
     _props,
   )
-  const { colors, changeColor } = useColorPicker()
+  const { colors, changeColor, hexWithAlpha } = useColorPicker()
 
   const [currentColor, setCurrentColor] = createSignal(colors().hex)
 
@@ -126,6 +126,7 @@ function Photoshop(_props: PhotoshopPickerProps) {
                 rgb={colors().rgb}
                 hsv={colors().hsv}
                 hex={colors().hex}
+                hexWithAlpha={hexWithAlpha()}
               />
             </div>
           </div>

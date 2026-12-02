@@ -17,6 +17,7 @@ import {
   SliderPicker,
 } from '../src'
 import { ColorResult } from '../src/types'
+import { useColorPicker } from '../src/components/_common'
 
 // 说明：库里的色块（Swatch）没有 CSS 类名，只有 title 属性承载颜色值，
 // 因此统一用 [title] 选择器查询色块。
@@ -239,5 +240,61 @@ describe('<SliderPicker />', () => {
     expect(container.querySelector('.hue-horizontal')).toBeTruthy()
     // SliderSwatches 渲染 5 个亮度档位，每个包一层容器
     expect(container.querySelectorAll('div').length).toBeGreaterThanOrEqual(6)
+  })
+})
+
+// ── hexWithAlpha（8 位 #rrggbbaa） ────────────────────────────
+
+describe('hexWithAlpha', () => {
+  const translucentRed = 'rgba(255, 0, 0, 0.5)'
+
+  it('should fall back to the rgb view for translucent colors by default', () => {
+    const { container } = render(() => <ChromePicker color={translucentRed} />)
+    const inputs = container.querySelectorAll('input')
+    expect(inputs.length).toBe(4) // r, g, b, a
+  })
+
+  it('should keep the hex view and show 8-digit value when enabled', () => {
+    const { container } = render(() => <ChromePicker hexWithAlpha color={translucentRed} />)
+    const inputs = container.querySelectorAll('input')
+    expect(inputs.length).toBe(1)
+    expect((inputs[0] as HTMLInputElement).value.toUpperCase()).toBe('#FF000080')
+  })
+
+  it('should accept an 8-digit hex typed into Chrome', () => {
+    const changes: ColorResult[] = []
+    const { container } = render(() => (
+      <ChromePicker hexWithAlpha color={translucentRed} onChange={(c) => changes.push(c)} />
+    ))
+    fireEvent.change(container.querySelector('input') as HTMLInputElement, {
+      target: { value: '#00ff0080' },
+    })
+    expect(changes.length).toBe(1)
+    expect(changes[0].hex).toBe('#00ff0080')
+  })
+
+  it('should show and accept 8-digit hex in Sketch', () => {
+    const changes: ColorResult[] = []
+    const { container } = render(() => (
+      <SketchPicker hexWithAlpha color={translucentRed} onChange={(c) => changes.push(c)} />
+    ))
+    // SketchFields 的 hex 输入框是第一个，且不含 '#'
+    const hexInput = container.querySelector('input') as HTMLInputElement
+    expect(hexInput.value.toUpperCase()).toBe('FF000080')
+
+    fireEvent.change(hexInput, { target: { value: '00ff0080' } })
+    expect(changes[0].hex).toBe('#00ff0080')
+  })
+})
+
+// ── useColorPicker 越界调用 ───────────────────────────────────
+
+describe('useColorPicker guard', () => {
+  it('should throw a descriptive error outside of a picker', () => {
+    const Probe = () => {
+      useColorPicker()
+      return <div />
+    }
+    expect(() => render(Probe)).toThrow(/outside of a picker/)
   })
 })

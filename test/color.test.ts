@@ -157,3 +157,54 @@ describe('isvalidColorString', () => {
     expect(isvalidColorString('nope', 'rgb')).toBe(false)
   })
 })
+
+describe('toState with hexWithAlpha', () => {
+  const halfRed = { r: 255, g: 0, b: 0, a: 0.5 }
+
+  it('should keep 6-digit hex by default, dropping alpha', () => {
+    expect(toState(halfRed).hex).toBe('#ff0000')
+  })
+
+  it('should emit 8-digit hex when enabled and alpha < 1', () => {
+    // 0.5 * 255 = 127.5 -> 0x80
+    expect(toState(halfRed, undefined, true).hex).toBe('#ff000080')
+  })
+
+  it('should keep 6-digit hex when alpha is 1 even if enabled', () => {
+    expect(toState({ r: 255, g: 0, b: 0, a: 1 }, undefined, true).hex).toBe('#ff0000')
+  })
+
+  it('should parse an 8-digit input back into alpha', () => {
+    const result = toState({ hex: '#ff000080' })
+    expect(result.rgb.a).toBeCloseTo(0.5, 2)
+    expect(result.hex).toBe('#ff0000')
+    expect(toState({ hex: '#ff000080' }, undefined, true).hex).toBe('#ff000080')
+  })
+
+  it('should still report fully transparent black as transparent', () => {
+    expect(toState({ r: 0, g: 0, b: 0, a: 0 }).hex).toBe('transparent')
+    expect(toState({ r: 0, g: 0, b: 0, a: 0 }, undefined, true).hex).toBe('transparent')
+  })
+})
+
+describe('isValidHex with hexWithAlpha', () => {
+  it('should reject 8-digit hex by default', () => {
+    expect(isValidHex('#ff000080')).toBe(false)
+    expect(isValidHex('ff000080')).toBe(false)
+  })
+
+  it('should accept 8-digit hex when enabled', () => {
+    expect(isValidHex('#ff000080', true)).toBe(true)
+    expect(isValidHex('ff000080', true)).toBe(true)
+  })
+
+  it('should still reject hex4 in both modes', () => {
+    expect(isValidHex('#ff00')).toBe(false)
+    expect(isValidHex('#ff00', true)).toBe(false)
+  })
+
+  it('should still reject malformed 8-digit hex when enabled', () => {
+    expect(isValidHex('#ff0000zz', true)).toBe(false)
+    expect(isValidHex('#ff00080', true)).toBe(false)
+  })
+})

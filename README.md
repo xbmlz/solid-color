@@ -49,3 +49,14 @@ function App() {
   return <TwitterPicker />;
 }
 ```
+
+### Alpha in hex (`hexWithAlpha`)
+
+By default `hex` is 6-digit and alpha is dropped (`#rrggbb`). Pass `hexWithAlpha` to get 8-digit `#rrggbbaa` output, and to keep the hex field usable for translucent colors (pickers such as `ChromePicker` otherwise switch to the RGB view when alpha is not `1`):
+
+```tsx
+<SketchPicker hexWithAlpha onChange={(color) => console.log(color.hex)} />
+// rgba(255, 0, 0, 0.5) -> #ff000080
+```
+
+The flag is off by default, so existing behavior is unchanged. `#rgba` (4-digit) stays unsupported in both modes.

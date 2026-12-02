@@ -40,7 +40,7 @@ export function Sketch(_props: SketchPickerProps) {
     },
     _props,
   )
-  const { colors, changeColor } = useColorPicker()
+  const { colors, changeColor, hexWithAlpha } = useColorPicker()
 
   const styles = () => {
     const width = typeof props.width === 'number' ? `${props.width}px` : props.width
@@ -152,6 +152,7 @@ export function Sketch(_props: SketchPickerProps) {
         hex={colors().hex}
         onChange={changeColor}
         disableAlpha={props.disableAlpha}
+        hexWithAlpha={hexWithAlpha()}
       />
       <SketchPresetColors colors={props.presetColors} onClick={changeColor} />
     </div>

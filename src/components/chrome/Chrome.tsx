@@ -24,7 +24,7 @@ export const Chrome = (_props: ChromePickerProps) => {
     },
     _props,
   )
-  const { colors, changeColor } = useColorPicker()
+  const { colors, changeColor, hexWithAlpha } = useColorPicker()
 
   const styles = () => {
     const width = typeof props.width === 'number' ? `${props.width}px` : props.width
@@ -146,6 +146,7 @@ export const Chrome = (_props: ChromePickerProps) => {
           hex={colors().hex}
           view={props.defaultView}
           onChange={changeColor}
+          hexWithAlpha={hexWithAlpha()}
         />
       </div>
     </div>

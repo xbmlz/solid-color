@@ -12,7 +12,7 @@ export type MaterialPickerProps = {
 
 export function Material(_props: MaterialPickerProps) {
   const props = mergeProps({ styles: {}, className: '' }, _props)
-  const { colors, changeColor } = useColorPicker()
+  const { colors, changeColor, hexWithAlpha } = useColorPicker()
   const styles = () => {
     return merge<Record<string, CSSProperties>, Record<string, CSSProperties>>(
       {
@@ -83,7 +83,7 @@ export function Material(_props: MaterialPickerProps) {
 
   const handleChange = (data: ChangeColor, e: Event) => {
     if (typeof data !== 'string' && 'hex' in data) {
-      isValidHex(data.hex) &&
+      isValidHex(data.hex, hexWithAlpha()) &&
         changeColor(
           {
             hex: data.hex,

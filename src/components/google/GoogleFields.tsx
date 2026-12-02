@@ -10,6 +10,7 @@ interface Props {
   hex: HexColor
   hsv: HsvColor
   onChange: (color: ChangeColor, event: Event) => void
+  hexWithAlpha?: boolean
 }
 
 export default function GoogleFields(_props: Props) {
@@ -30,7 +31,7 @@ export default function GoogleFields(_props: Props) {
   )
   const handleChange = (data: any, e: Event) => {
     if (data.hex) {
-      color.isValidHex(data.hex) &&
+      color.isValidHex(data.hex, props.hexWithAlpha) &&
         props.onChange(
           {
             hex: data.hex,

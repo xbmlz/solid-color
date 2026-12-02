@@ -22,7 +22,7 @@ export function Google(_props: GooglePickerProps) {
     },
     _props,
   )
-  const { colors, changeColor } = useColorPicker()
+  const { colors, changeColor, hexWithAlpha } = useColorPicker()
 
   const styles = () => {
     const width = typeof props.width === 'number' ? `${props.width}px` : props.width
@@ -118,6 +118,7 @@ export function Google(_props: GooglePickerProps) {
           hex={colors().hex}
           hsv={colors().hsv}
           onChange={changeColor}
+          hexWithAlpha={hexWithAlpha()}
         />
       </div>
     </div>
