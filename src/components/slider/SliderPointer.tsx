@@ -1,4 +1,3 @@
-
 import { CSSProperties, VNode } from '../../compat'
 export default function SliderPointer() {
   const styles: Record<string, CSSProperties> = {

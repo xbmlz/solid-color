@@ -1,4 +1,3 @@
-
 import { CSSProperties, VNode, mergeProps } from '../../compat'
 interface Props {
   direction?: string

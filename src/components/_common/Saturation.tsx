@@ -64,7 +64,7 @@ export function Saturation(_props: SaturationProps) {
         black: {
           position: 'absolute',
           inset: '0px',
-          "box-shadow": shadow,
+          'box-shadow': shadow,
           'border-radius': radius,
         },
         pointer: {
@@ -85,7 +85,7 @@ export function Saturation(_props: SaturationProps) {
       },
       {
         saturation: props.styles || {},
-      }
+      },
     )
   }
 

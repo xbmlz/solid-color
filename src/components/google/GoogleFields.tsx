@@ -16,8 +16,18 @@ export default function GoogleFields(_props: Props) {
   const props = mergeProps({}, _props)
 
   const rgbValue = createMemo(() => `${props.rgb.r}, ${props.rgb.g}, ${props.rgb.b}`)
-  const hslValue = createMemo(() => `${Math.round(props.hsl.h)}, ${Math.round(props.hsl.s * 100)}%, ${Math.round(props.hsl.l * 100)}%`)
-  const hsvValue = createMemo(() => `${Math.round(props.hsv.h)}, ${Math.round(props.hsv.s * 100)}%, ${Math.round(props.hsv.v * 100)}%`)
+  const hslValue = createMemo(
+    () =>
+      `${Math.round(props.hsl.h)}, ${Math.round(props.hsl.s * 100)}%, ${Math.round(
+        props.hsl.l * 100,
+      )}%`,
+  )
+  const hsvValue = createMemo(
+    () =>
+      `${Math.round(props.hsv.h)}, ${Math.round(props.hsv.s * 100)}%, ${Math.round(
+        props.hsv.v * 100,
+      )}%`,
+  )
   const handleChange = (data: any, e: Event) => {
     if (data.hex) {
       color.isValidHex(data.hex) &&

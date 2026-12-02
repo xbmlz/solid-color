@@ -1,11 +1,4 @@
-import {
-  Accessor,
-  Context,
-  createContext,
-  createMemo,
-  createSignal,
-  useContext,
-} from 'solid-js'
+import { Accessor, Context, createContext, createMemo, createSignal, useContext } from 'solid-js'
 import { ChangeColor, Color, ColorResult } from '../../types'
 import * as color from '../../helpers/color'
 import { debounce } from 'lodash-es'

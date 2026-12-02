@@ -1,4 +1,3 @@
-
 import { mergeProps } from '../../compat'
 interface IconProps {
   width?: number | string

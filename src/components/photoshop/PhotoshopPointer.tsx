@@ -1,4 +1,3 @@
-
 import { CSSProperties, VNode } from '../../compat'
 export default function PhotoshopPointerCircle() {
   const triangleStyles: CSSProperties = {

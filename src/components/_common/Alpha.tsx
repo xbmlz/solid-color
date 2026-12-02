@@ -77,7 +77,7 @@ export const Alpha = (_props: AlphaProps) => {
       },
       {
         alpha: props.styles,
-      }
+      },
     )
   }
 
